@@ -1,0 +1,25 @@
+[project]
+name = "kevtrack"
+version = "0.1.0"
+description = "Tracks CISA KEV and FIRST EPSS day by day in PostgreSQL, and checks every feed before trusting it."
+requires-python = ">=3.11"
+dependencies = ["certifi", "psycopg[binary]>=3.2", "fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+kevtrack = "kevtrack.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kevtrack = ["schema.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
